@@ -1,0 +1,127 @@
+Prior-art / CVE uniqueness verification — boxlite-mcp
+=====================================================
+Sweep start (UTC): 2026-11-27T22:32:13Z
+Sweep end (UTC):   2026-11-27T22:32:33Z
+Target: boxlite-ai/boxlite-mcp @ 9256a296e14bb7e4700454bec3fabba11670e203
+        PyPI boxlite-mcp 0.3.0
+Purpose: verify (a) no existing CVE/GHSA/OSV advisory already covers the
+         boxlite-mcp findings; (b) upstream docs do not already document the
+         MCP model-controlled host-path issue.
+
+Queries and raw results
+-----------------------
+[1] OSV /v1/query package=boxlite-mcp ecosystem=PyPI
+    NONE
+
+[2] OSV /v1/query package=boxlite ecosystem=PyPI
+    GHSA-f396-4rp4-7v2j | Boxlite: Path Traversal Vulnerability Leads to Arbitrary File Write on the Host
+    GHSA-g6ww-w5j2-r7x3 | BoxLite: Permission Bypass Allows Modification of Read-Only Files
+    GHSA-xjhv-pp2r-6f82 | BoxLite has a Timeout Bypass Vulnerability
+    PYSEC-2026-2400 | BoxLite has a Timeout Bypass Vulnerability
+    PYSEC-2026-298  | Boxlite: Path Traversal Vulnerability Leads to Arbitrary File Write on the Host
+    PYSEC-2026-299  | BoxLite: Permission Bypass Allows Modification of Read-Only Files
+
+[3] GitHub Advisory DB affects=boxlite-mcp
+    0
+
+[4] GitHub Advisory DB ecosystem=pip affects=boxlite
+    GHSA-xjhv-pp2r-6f82 | CVE-2026-47213 | medium   | BoxLite has a Timeout Bypass Vulnerability
+    GHSA-f396-4rp4-7v2j | CVE-2026-46703 | critical | Boxlite: Path Traversal Vulnerability Leads to Arbitrary File Write on the Host
+    GHSA-g6ww-w5j2-r7x3 | CVE-2026-46695 | critical | BoxLite: Permission Bypass Allows Modification of Read-Only Files
+
+[5] NVD keywordSearch=boxlite-mcp
+    totalResults = 0
+
+[6] NVD keywordSearch=boxlite
+    CVE-2026-46695
+    CVE-2026-46703
+    CVE-2026-47213
+
+[7] boxlite-mcp repo issues/PRs (state=all)
+    #18 [open]   fix: await async runtime methods in server.py
+    #17 [closed] feat: upgrade boxlite to 0.5.10 and expose full SDK API
+    #16..#1      version bumps, BaseException handling, GUI ports, docs, DNS fix
+    No security report, no mention of host_path / host_dest / volumes abuse.
+
+[8] boxlite-mcp commit log (HEAD)
+    9256a29 docs: add local MCP server connection instructions for development
+    cebb290 feat: upgrade boxlite to 0.5.10 and expose full SDK API (#17)
+    0a4c5d1 chore: bump version to 0.2.5
+    103217c fix: allow empty volumes parameter for computer and sandbox tools
+    8626448 feat: upgrade boxlite to 0.3.2 and add volumes support
+    ...
+    Last commit 2026-02-09. No security/path-validation commit.
+
+[9] PyPI / boxlite-mcp
+    info.version = 0.3.0
+    diff -q PyPI 0.3.0 server.py vs tested repo server.py -> IDENTICAL
+    sha256 = 9fe9af5667082eac72dea70545d261401c6168ed26529fa2739ee2644750a899
+
+[10] Docs corpus
+    URL:  https://docs.boxlite.ai/llms-full.txt
+    Size: 1313944 bytes
+    SHA256: 36ec9122822edecddc1a0cd083844ccfcfa70e769e46ffe3a02c899f3c915ed2
+
+Docs check
+----------
+- Volumes doc (llms-full.txt:21001): host_path is
+  "An **existing absolute path** on the host".
+- File-transfer table (:21106): "copy_in reads from the host; copy_out reads
+  from the sandbox".
+- MCP tool-server doc, "Trust and limits" (:26777):
+  "Protocol layer — yours to secure. FastMCP runs in your host process,
+   outside any sandbox. Anything that can connect to this server can call
+   run_in_sandbox. Authentication, rate limiting, and any command allowlist
+   are your responsibility."
+- Same doc (:26794) recommends:
+  "Add more tools. Write additional @mcp.tool() functions — read_file /
+   write_file over copy_in / copy_out".
+- No occurrence of a warning that model-controlled host_path / host_dest /
+  volumes must be confined or allow-listed; no mention of boxlite-mcp as a
+  vulnerable pattern. Docs describe the mechanics only.
+
+Prior-art distinction (verified core advisories)
+------------------------------------------------
+CVE-2026-46695 / GHSA-g6ww-w5j2-r7x3 — read-only volume remount bypass via
+  retained CAP_SYS_ADMIN. Entry: code inside the guest. Fixed 0.9.0.
+CVE-2026-46703 / GHSA-f396-4rp4-7v2j — OCI layer tar symlink escape to host
+  arbitrary file write. Entry: malicious OCI image. Fixed 0.9.0.
+CVE-2026-47213 / GHSA-xjhv-pp2r-6f82 — exec timeout uses catchable SIGALRM.
+  Entry: code inside the guest. Fixed via commit 28159fc.
+
+None is an advisory for boxlite-mcp. None is triggered by model-supplied MCP
+tool arguments (host_path, host_dest, volumes).
+
+Newer upstream plugin transfer designs (#2928, #3010, #2942) reference
+filesystem, format, size, sensitive-path, link and no-overwrite checks plus
+session-scoped authorization for the hosted plugin transfer path. Those
+controls are absent from boxlite-mcp's local `sandbox` tool; the repo has no
+corresponding change.
+
+Conclusion
+----------
+- No existing CVE, GHSA, OSV, PYSEC, or NVD entry for boxlite-mcp.
+  CVE uniqueness: PASS.
+- Docs describe the mechanics but do not disclose the MCP model-controlled
+  host-path issue; they actively suggest exposing copy_in/copy_out as MCP
+  tools. Not previously documented: PASS.
+- Latest PyPI 0.3.0 is byte-identical to the tested server.py -> still
+  affected.
+- Novelty per finding:
+    RT-01 unique (no core equivalent; MCP server forwards model host paths).
+    RT-02 distinct entry point and trust boundary from CVE-2026-46695 /
+          CVE-2026-46703 (model chooses host_path through MCP), same impact
+          class (host FS read/write).
+    RT-03 unique (cross-tenant box list/remove via MCP).
+    RT-04 / RT-05 are hygiene findings; no CVE novelty claimed.
+- Recommended disclosure: boxlite-mcp has no SECURITY.md. Report through
+  boxlite-ai/boxlite private vulnerability reporting (parent project policy)
+  or MITRE CVE request. Request a CVE for RT-01 and RT-02; RT-03 optional.
+
+Correction note
+---------------
+Earlier working notes cited GHSA-45cr-g945-4263 and GHSA-2qqv-7cwv-mj8h as
+prior art. Both identifiers return null from api.github.com/advisories and
+OSV and are withdrawn. The verified core advisory set is the three
+OSV-indexed entries above. No claim in the final report depended on the
+withdrawn IDs.

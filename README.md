@@ -1,0 +1,69 @@
+# boxlite-mcp — MCP sandbox escape: arbitrary host file read/write, path mount, cross-tenant box control
+
+`boxlite-mcp` is an MCP server that gives AI agents `computer`, `browser`,
+`code_interpreter`, and `sandbox` tools backed by BoxLite micro-VMs. Its stated
+security model is "full freedom inside, complete safety outside." The server
+performs **no confinement of host-side path arguments**: three tool actions accept
+model-controlled host filesystem paths and forward them to host-side SDK
+operations, letting the model (or anything that prompt-injects it) read SSH keys
+and cloud credentials, write `~/.ssh/authorized_keys`, and mount `/` read-write
+into the guest — defeating the product's core isolation claim.
+
+| | |
+|---|---|
+| Package | `boxlite-mcp` (PyPI) |
+| Source | `github.com/boxlite-ai/boxlite-mcp` |
+| Audited | commit `9256a296e14bb7e4700454bec3fabba11670e203` (2026-02-09); `server.py` sha256 `9fe9af56…a899` |
+| Affected | `server.py` byte-identical in 0.2.5 and 0.3.0 (latest at audit time) |
+| Severity | Critical — RT-01/RT-02 CVSS 3.1 **9.6**; RT-03 **8.1**; RT-04 **5.5**; RT-05 **3.7** |
+| CWE | CWE-22, CWE-668, CWE-73, CWE-639, CWE-862, CWE-532, CWE-312, CWE-1104 |
+| CVE | pending — uniqueness verified (§5.4 of report), submission not yet filed |
+| Reported by | Teycir ([github.com/Teycir](https://github.com/Teycir)) |
+| Status | All 5 findings verified live over the real MCP stdio protocol; awaiting vendor response / CNA submission |
+
+## Findings
+
+| ID | Severity | Title |
+|----|----------|-------|
+| RT-01 | Critical 9.6 | Arbitrary host file read/write via `sandbox` `copy_in`/`copy_out` (`host_path`, `host_dest` unchecked) |
+| RT-02 | Critical 9.6 | Arbitrary host path mount into guest via `sandbox start` `volumes` |
+| RT-03 | High 8.1 | Cross-tenant box enumeration and destruction via `box` tool (no ownership check) |
+| RT-04 | Medium 5.5 | Model-supplied secrets and code logged verbatim to stderr |
+| RT-05 | Low 3.7 | Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x |
+
+Host secrets were exfiltrated to a loopback HTTP listener and hashes matched
+byte-for-byte; a hardened re-run (seccomp/namespace confinement of the PoC
+harness) reproduced the same results.
+
+## Reproduce
+
+```bash
+cd pocs
+python3 poc_boxlite_mcp.py            # full check suite -> poc_results.json
+./verify_hardened.sh                  # hardened-environment verification
+```
+
+See report §2.3 for the one-command reproduction and §2.2 for the exact test
+environment (Python 3.14.8, `mcp==1.30.0`, stub BoxLite transport — the server
+itself is unmodified).
+
+## Evidence
+
+| Path | Contents |
+|---|---|
+| `report_20261127_222056.md` | Full assessment report (rev 4, FINAL) |
+| `evidence/poc_results.json` | PoC check results (`RT-01`…`EXFIL-2` check IDs — see report §3.2 map) |
+| `evidence/hardened/` | Hardened re-run: syscall log, negative control, exfiltrated artifacts |
+| `evidence/loot/`, `evidence/exfil_received/` | Exfiltrated test secrets (fake `HOME`, dummy keys) |
+| `evidence/upstream_src/` | Audited upstream `server.py` sources (v0.5.10, v0.15.0) |
+| `evidence/prior_art_verification.txt`, `static_analysis.txt` | Uniqueness / static-analysis notes |
+| `SHA256SUMS`, `SHA256SUMS.asc`, `report.sha256` | Integrity manifests |
+| `cve-submission/` | CVE submission pack (in progress) |
+| `cna/` | CNA outreach notes |
+| `assignedCVE/` | Assigned CVE record (when issued) |
+
+## Disclosure
+
+Pending. Prior-art and CVE-uniqueness verification completed 2026-11-27
+(`evidence/prior_art_verification.txt`); vendor notice and CNA submission to
+follow.

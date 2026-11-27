@@ -1,0 +1,89 @@
+{
+  "generated_at_utc": "2026-11-27T22:38:48Z",
+  "boxlite_version": "0.15.0",
+  "boxlite_module": "/tmp/opencode/venv-real/lib/python3.14/site-packages/boxlite/__init__.py",
+  "simplebox_py": "/tmp/opencode/venv-real/lib/python3.14/site-packages/boxlite/simplebox.py",
+  "simplebox_py_sha256": "54ca72b7e4294e56599d7f34ba5dbd68094d9c4476f9c6461d653e1c3cbaa72a",
+  "note": "Native transport replaced with a recorder; real SDK Python layer unmodified.",
+  "results": [
+    {
+      "method": "copy_in",
+      "input": [
+        "/home/victim/.ssh/id_rsa",
+        "/tmp/loot_id_rsa"
+      ],
+      "native_received": [
+        "/home/victim/.ssh/id_rsa",
+        "/tmp/loot_id_rsa"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    },
+    {
+      "method": "copy_in",
+      "input": [
+        "../../../../etc/shadow",
+        "/tmp/loot_shadow"
+      ],
+      "native_received": [
+        "../../../../etc/shadow",
+        "/tmp/loot_shadow"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    },
+    {
+      "method": "copy_in",
+      "input": [
+        "/etc/passwd",
+        "/tmp/loot_passwd"
+      ],
+      "native_received": [
+        "/etc/passwd",
+        "/tmp/loot_passwd"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    },
+    {
+      "method": "copy_out",
+      "input": [
+        "/tmp/loot_id_rsa",
+        "/home/victim/.ssh/authorized_keys"
+      ],
+      "native_received": [
+        "/tmp/loot_id_rsa",
+        "/home/victim/.ssh/authorized_keys"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    },
+    {
+      "method": "copy_out",
+      "input": [
+        "/tmp/loot_id_rsa",
+        "../../../../tmp/escape_key"
+      ],
+      "native_received": [
+        "/tmp/loot_id_rsa",
+        "../../../../tmp/escape_key"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    },
+    {
+      "method": "copy_out",
+      "input": [
+        "/tmp/loot_passwd",
+        "/etc/cron.d/rt_persist"
+      ],
+      "native_received": [
+        "/tmp/loot_passwd",
+        "/etc/cron.d/rt_persist"
+      ],
+      "forwarded_unchanged": true,
+      "validation_applied": false
+    }
+  ],
+  "all_forwarded_unchanged": true
+}

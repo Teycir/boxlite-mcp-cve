@@ -1,0 +1,2 @@
+{"path": "/exfil/id_rsa", "file": "/home/kali/BugBounty/boxlite-mcp/20261127/221622/evidence/exfil_received/id_rsa", "size": 152, "sha256": "df2db8ad94a6bf1b6753bd75c88c23285dffe58a53c66a634c91e865ccdf53b0"}
+{"path": "/exfil/passwd", "file": "/home/kali/BugBounty/boxlite-mcp/20261127/221622/evidence/exfil_received/passwd", "size": 3522, "sha256": "3c61cd72f7a5e918a7590318567ade9962d4f8d3c0ec0ad65fdf1a4e375f39c0"}

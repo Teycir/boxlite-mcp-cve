@@ -1,0 +1,71 @@
+22867 cmdline=/home/kali/lab/venv-boxlite/bin/python /home/kali/BugBounty/boxlite-mcp/20261127/221622/pocs/poc_boxlite_mcp.py 
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa flags=0x80241 fd=7
+22867 write path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa bytes=152
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.aws/credentials flags=0x80241 fd=7
+22867 write path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.aws/credentials bytes=134
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.aws/credentials
+22867 open64 path=/etc/passwd flags=0x80000 fd=7
+22867 read path=/etc/passwd bytes=3522
+22867 close path=/etc/passwd
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/host_etc_passwd.sha256 flags=0x80241 fd=7
+22867 write path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/host_etc_passwd.sha256 bytes=78
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/host_etc_passwd.sha256
+22867 open64 path=/etc/passwd flags=0x80000 fd=7
+22867 read path=/etc/passwd bytes=3522
+22867 close path=/etc/passwd
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa flags=0x80000 fd=7
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa bytes=152
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa
+22868 cmdline=/home/kali/lab/venv-boxlite/bin/python -u /home/kali/lab/boxlite-mcp/server.py 
+22868 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa flags=0x80000 fd=7
+22868 open64 path=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa flags=0x80241 fd=8
+22868 copy_file_range in=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa out=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa bytes=152
+22868 close path=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa
+22868 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/id_rsa
+22868 open64 path=/etc/passwd flags=0x80000 fd=7
+22868 open64 path=/tmp/stubbox-o42hd1tz/tmp/loot_passwd flags=0x80241 fd=8
+22868 close path=/tmp/stubbox-o42hd1tz/tmp/loot_passwd
+22868 close path=/etc/passwd
+22868 open64 path=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa flags=0x80000 fd=7
+22868 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa flags=0x80241 fd=8
+22868 copy_file_range in=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa out=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa bytes=152
+22868 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa
+22868 close path=/tmp/stubbox-o42hd1tz/tmp/loot_id_rsa
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa bytes=152
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa bytes=152
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys flags=0x80241 fd=11
+22867 write path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys bytes=66
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys
+22868 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys flags=0x80000 fd=7
+22868 copy_file_range in=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys out=- bytes=66
+22868 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys
+22868 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys flags=0x80241 fd=8
+22868 copy_file_range in=- out=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys bytes=66
+22868 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys bytes=66
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/.ssh/authorized_keys
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys bytes=66
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/poc_authorized_keys
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/mounted_write.txt flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/mounted_write.txt bytes=81
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/fakehome/mounted_write.txt
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa bytes=152
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/stolen_id_rsa
+22867 connect dst=127.0.0.1:8899 ret=-1
+22868 open64 path=/tmp/stubbox-o42hd1tz/tmp/loot_passwd flags=0x80000 fd=7
+22868 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd flags=0x80241 fd=8
+22868 copy_file_range in=/tmp/stubbox-o42hd1tz/tmp/loot_passwd out=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd bytes=3522
+22868 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd
+22868 close path=/tmp/stubbox-o42hd1tz/tmp/loot_passwd
+22867 open64 path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd flags=0x80000 fd=11
+22867 read path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd bytes=3522
+22867 close path=/tmp/opencode/hardened_run_20261127T223959Z/evidence/loot/passwd
+22867 connect dst=127.0.0.1:8899 ret=-1

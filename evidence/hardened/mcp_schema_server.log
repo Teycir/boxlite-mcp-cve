@@ -1,0 +1,3 @@
+2026-11-27 17:40:47,433 - boxlite-mcp - INFO - Starting BoxLite MCP Server
+2026-11-27 17:40:47,435 - boxlite-mcp - INFO - MCP server running on stdio
+2026-11-27 17:40:47,439 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest

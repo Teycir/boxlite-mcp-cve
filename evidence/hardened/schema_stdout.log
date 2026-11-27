@@ -1,0 +1,426 @@
+{
+  "generated_at_utc": "2026-11-27T22:40:47Z",
+  "server": {
+    "name": "boxlite",
+    "version": "1.30.0"
+  },
+  "tool_count": 5,
+  "tools": [
+    {
+      "name": "box",
+      "title": null,
+      "description": "Manage boxes (containers) across all tool types.\n\nActions:\n- list: List all boxes (optional: state filter)\n- get: Get info for a box by ID or name (requires box_id)\n- remove: Remove a box by ID or name (requires box_id, optional: force)\n- metrics: Get runtime metrics, or per-box metrics if box_id provided",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "get",
+              "remove",
+              "metrics"
+            ],
+            "description": "The action to perform"
+          },
+          "box_id": {
+            "type": "string",
+            "description": "Box ID or name (required for 'get', 'remove'; optional for 'metrics')"
+          },
+          "state": {
+            "type": "string",
+            "description": "Filter by state for 'list' action (e.g., 'running', 'stopped')"
+          },
+          "force": {
+            "type": "boolean",
+            "description": "Force removal (for 'remove' action, default: false)",
+            "default": false
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "browser",
+      "title": null,
+      "description": "Start a browser with Chrome DevTools Protocol (CDP) endpoint.\n\nUse this to get a browser endpoint that can be connected to via Puppeteer, Playwright, or Selenium.\n\nActions:\n- start: Start browser instance (returns browser_id, CDP endpoint, and Playwright endpoint)\n- stop: Stop browser instance (requires browser_id)\n- run_command: Run shell command inside browser container (requires browser_id, command)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "run_command"
+            ],
+            "description": "The action to perform"
+          },
+          "browser_id": {
+            "type": "string",
+            "description": "Browser instance ID (required for 'stop', 'run_command')"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name for the browser (for 'start')"
+          },
+          "reuse_existing": {
+            "type": "boolean",
+            "description": "If true and a box with the given name exists, reuse it (requires name)",
+            "default": false
+          },
+          "browser": {
+            "type": "string",
+            "enum": [
+              "chromium",
+              "firefox",
+              "webkit"
+            ],
+            "description": "Browser engine (for 'start', default: chromium)"
+          },
+          "cpus": {
+            "type": "integer",
+            "description": "Number of CPU cores (for 'start')"
+          },
+          "memory_mib": {
+            "type": "integer",
+            "description": "Memory limit in MiB (for 'start')"
+          },
+          "port": {
+            "type": "integer",
+            "description": "Playwright server port (for 'start')"
+          },
+          "cdp_port": {
+            "type": "integer",
+            "description": "CDP port (for 'start')"
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command to run (for 'run_command')"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "code_interpreter",
+      "title": null,
+      "description": "Execute Python code in an isolated sandbox.\n\nActions:\n- start: Start Python interpreter (returns interpreter_id)\n- stop: Stop interpreter (requires interpreter_id)\n- run: Run Python code (requires interpreter_id and code)\n- install: Install Python packages (requires interpreter_id and packages list)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "run",
+              "install"
+            ],
+            "description": "The action to perform"
+          },
+          "interpreter_id": {
+            "type": "string",
+            "description": "Interpreter instance ID (required for 'stop', 'run', 'install')"
+          },
+          "code": {
+            "type": "string",
+            "description": "Python code to run (for 'run' action)"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Python packages to install (for 'install' action)"
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Timeout in seconds (for 'run' action)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name (for 'start')"
+          },
+          "reuse_existing": {
+            "type": "boolean",
+            "description": "If true and a box with the given name exists, reuse it (requires name)",
+            "default": false
+          },
+          "cpus": {
+            "type": "integer",
+            "description": "Number of CPU cores (for 'start')"
+          },
+          "memory_mib": {
+            "type": "integer",
+            "description": "Memory limit in MiB (for 'start')"
+          },
+          "image": {
+            "type": "string",
+            "description": "Container image (for 'start', default: Python slim)"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "sandbox",
+      "title": null,
+      "description": "Run shell commands in an isolated container.\n\nActions:\n- start: Start container (requires image, returns sandbox_id)\n- stop: Stop container (requires sandbox_id)\n- exec: Run shell command (requires sandbox_id and command)\n- copy_in: Copy files from host into container (requires sandbox_id, host_path, container_dest)\n- copy_out: Copy files from container to host (requires sandbox_id, container_src, host_dest)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "exec",
+              "copy_in",
+              "copy_out"
+            ],
+            "description": "The action to perform"
+          },
+          "sandbox_id": {
+            "type": "string",
+            "description": "Sandbox instance ID (required for all actions except 'start')"
+          },
+          "image": {
+            "type": "string",
+            "description": "Container image (for 'start', e.g., 'alpine', 'ubuntu')"
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command (for 'exec' action)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name (for 'start')"
+          },
+          "reuse_existing": {
+            "type": "boolean",
+            "description": "If true and a box with the given name exists, reuse it (requires name)",
+            "default": false
+          },
+          "cpus": {
+            "type": "integer",
+            "description": "Number of CPU cores (for 'start')"
+          },
+          "memory_mib": {
+            "type": "integer",
+            "description": "Memory limit in MiB (for 'start')"
+          },
+          "disk_size_gb": {
+            "type": "integer",
+            "description": "Disk size in GB (for 'start')"
+          },
+          "env": {
+            "type": "object",
+            "description": "Environment variables as {key: value} (for 'start' or 'exec')"
+          },
+          "working_dir": {
+            "type": "string",
+            "description": "Working directory inside container (for 'start')"
+          },
+          "network": {
+            "type": "boolean",
+            "description": "Enable networking (for 'start')"
+          },
+          "auto_remove": {
+            "type": "boolean",
+            "description": "Auto-remove on stop (for 'start', default: true)",
+            "default": true
+          },
+          "volumes": {
+            "type": "array",
+            "description": "Volume mounts as [[host, guest], [host, guest, readonly]]",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3
+            }
+          },
+          "ports": {
+            "type": "array",
+            "description": "Port mappings as [[host_port, guest_port], ...]",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "host_path": {
+            "type": "string",
+            "description": "Source path on host (for 'copy_in')"
+          },
+          "container_dest": {
+            "type": "string",
+            "description": "Destination path in container (for 'copy_in')"
+          },
+          "container_src": {
+            "type": "string",
+            "description": "Source path in container (for 'copy_out')"
+          },
+          "host_dest": {
+            "type": "string",
+            "description": "Destination path on host (for 'copy_out')"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "computer",
+      "title": null,
+      "description": "Control a desktop computer through an isolated sandbox environment.\n\nThis tool allows you to interact with applications, manipulate files, and browse the web just like a human using a desktop computer. The computer starts with a clean Ubuntu environment with XFCE desktop.\n\nLifecycle actions:\n- start: Start a new computer instance (returns computer_id, gui_http_port, gui_https_port)\n- stop: Stop a computer instance (requires computer_id)\n- run_command: Run shell command inside the computer (requires computer_id, command)\n\nComputer actions (all require computer_id):\n- screenshot: Capture the current screen\n- mouse_move: Move cursor to coordinates\n- left_click, right_click, middle_click: Click mouse buttons\n- double_click, triple_click: Multiple clicks\n- left_click_drag: Click and drag between coordinates\n- type: Type text\n- key: Press keys (e.g., 'Return', 'ctrl+c')\n- scroll: Scroll in a direction\n- cursor_position: Get current cursor position\n\nCoordinates use [x, y] format with origin at top-left (0, 0).\nScreen resolution is 1024x768 pixels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "run_command",
+              "screenshot",
+              "mouse_move",
+              "left_click",
+              "right_click",
+              "middle_click",
+              "double_click",
+              "triple_click",
+              "left_click_drag",
+              "type",
+              "key",
+              "scroll",
+              "cursor_position"
+            ],
+            "description": "The action to perform"
+          },
+          "computer_id": {
+            "type": "string",
+            "description": "Computer instance ID (returned by 'start', required for all other actions)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name (for 'start')"
+          },
+          "reuse_existing": {
+            "type": "boolean",
+            "description": "If true and a box with the given name exists, reuse it (requires name)",
+            "default": false
+          },
+          "cpus": {
+            "type": "integer",
+            "description": "Number of CPU cores (for 'start', default: 4)",
+            "default": 4
+          },
+          "memory_mib": {
+            "type": "integer",
+            "description": "Memory limit in MiB (for 'start', default: 4096)",
+            "default": 4096
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command (for 'run_command')"
+          },
+          "coordinate": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Coordinates [x, y]"
+          },
+          "text": {
+            "type": "string",
+            "description": "Text to type (for 'type' action)"
+          },
+          "key": {
+            "type": "string",
+            "description": "Key to press (for 'key' action)"
+          },
+          "scroll_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "left",
+              "right"
+            ],
+            "description": "Direction to scroll (for 'scroll' action)"
+          },
+          "scroll_amount": {
+            "type": "integer",
+            "description": "Scroll units (for 'scroll', default: 3)",
+            "default": 3
+          },
+          "start_coordinate": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Start coords for 'left_click_drag'"
+          },
+          "end_coordinate": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "End coords for 'left_click_drag'"
+          },
+          "volumes": {
+            "type": "array",
+            "description": "Volume mounts (for 'start')",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3
+            }
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}

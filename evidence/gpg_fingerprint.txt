@@ -1,0 +1,10 @@
+RT Lab evidence signing key
+Fingerprint: A2EB9C7B12A0B29D468DB880149D6351127C91DD
+Created (UTC): 2026-11-27T22:40:56Z
+Type: ed25519 sign-only, no passphrase (lab key)
+Public key: evidence/rt-lab-pubkey.asc
+
+pub   ed25519 2026-11-27 [SC]
+      A2EB 9C7B 12A0 B29D 468D  B880 149D 6351 127C 91DD
+uid           [ultimate] RT Lab <rt@lab.local>
+

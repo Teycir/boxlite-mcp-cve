@@ -1,0 +1,9 @@
+PASS poc_all_pass
+PASS real_sdk_forwarding
+PASS negative_control
+PASS server_read_secret
+PASS server_wrote_authkeys
+PASS server_copied_secret
+PASS exfil_received
+RUN_DIR=/tmp/opencode/verify_hardened.fmGFsR
+RESULT=PASS

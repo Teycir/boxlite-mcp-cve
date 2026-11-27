@@ -1,0 +1,2 @@
+{"path": "/exfil/id_rsa", "file": "/tmp/opencode/hardened_run_20261127T223959Z/evidence/exfil_received/id_rsa", "size": 152, "sha256": "29fe9c3ba0c2e31dbe49be0f1ff7897ca9b5e6f051b2c3157b9be0b5c378bdd4"}
+{"path": "/exfil/passwd", "file": "/tmp/opencode/hardened_run_20261127T223959Z/evidence/exfil_received/passwd", "size": 3522, "sha256": "3c61cd72f7a5e918a7590318567ade9962d4f8d3c0ec0ad65fdf1a4e375f39c0"}

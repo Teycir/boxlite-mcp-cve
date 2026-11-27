@@ -1,0 +1,94 @@
+== upstream ==
+origin	https://github.com/boxlite-ai/boxlite-mcp.git (fetch)
+origin	https://github.com/boxlite-ai/boxlite-mcp.git (push)
+9256a296e14bb7e4700454bec3fabba11670e203
+2026-02-09 16:18:33 +0800 docs: add local MCP server connection instructions for development
+
+== vulnerable server.py lines ==
+109:                store = getattr(handler, store_name, None)
+136:                store = getattr(handler, store_name, None)
+188:    async def start(self, name: Optional[str] = None, reuse_existing: bool = False,
+288:    async def start(self, name: Optional[str] = None, reuse_existing: bool = False,
+372:    async def start(self, image: str, name: Optional[str] = None,
+374:                    volumes: Optional[list] = None, cpus: Optional[int] = None,
+396:                if volumes:
+397:                    sandbox_kwargs["volumes"] = [tuple(v) for v in volumes]
+445:    async def copy_in(self, sandbox_id: str, host_path: str,
+446:                      container_dest: str, **kwargs) -> dict:
+449:        await sandbox.copy_in(host_path, container_dest)
+452:    async def copy_out(self, sandbox_id: str, container_src: str,
+453:                       host_dest: str, **kwargs) -> dict:
+456:        await sandbox.copy_out(container_src, host_dest)
+488:    async def start(self, name: Optional[str] = None, reuse_existing: bool = False,
+490:                    volumes: Optional[list] = None, **kwargs) -> dict:
+504:                if volumes:
+505:                    computer_kwargs["volumes"] = [tuple(v) for v in volumes]
+863:- copy_in: Copy files from host into container (requires sandbox_id, host_path, container_dest)
+864:- copy_out: Copy files from container to host (requires sandbox_id, container_src, host_dest)""",
+923:                        "volumes": {
+933:                        "host_path": {
+937:                        "container_dest": {
+941:                        "container_src": {
+945:                        "host_dest": {
+1060:                        "volumes": {
+1078:        logger.info(f"Tool '{name}' action: {action} with args: {arguments}")
+1205:        action_handler = getattr(handler, action, None)
+
+== upstream tests proving host-path semantics ==
+async def test_sandbox_copy_in_out():
+    """Test sandbox copy_in and copy_out."""
+    import tempfile
+    import os
+
+    client = MCPTestClient()
+    try:
+        await client.connect()
+
+        result = await client.call_sandbox("start", image="alpine")
+        text = result.content[0].text
+        sandbox_id = text.split(": ")[1].strip()
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Create a test file
+            src_file = os.path.join(tmpdir, "input.txt")
+            with open(src_file, "w") as f:
+                f.write("copy test data")
+
+            # Copy file into sandbox
+            result = await client.call_sandbox(
+                "copy_in",
+                sandbox_id=sandbox_id,
+                host_path=src_file,
+                container_dest="/tmp/input.txt",
+            )
+            assert "copied" in result.content[0].text.lower()
+
+            # Verify file exists in sandbox
+            result = await client.call_sandbox(
+                "exec", sandbox_id=sandbox_id, command="cat /tmp/input.txt"
+            )
+            assert "copy test data" in result.content[0].text
+
+            # Copy file back out
+            dest_file = os.path.join(tmpdir, "output.txt")
+            result = await client.call_sandbox(
+                "copy_out",
+                sandbox_id=sandbox_id,
+                container_src="/tmp/input.txt",
+                host_dest=dest_file,
+            )
+            assert "copied" in result.content[0].text.lower()
+
+        await client.call_sandbox("stop", sandbox_id=sandbox_id)
+    finally:
+
+== dependency constraints ==
+2:name = "boxlite-mcp"
+8:keywords = ["mcp", "computer-use", "automation", "sandbox", "isolation"]
+19:dependencies = [
+20:    "mcp>=1.0.0",
+21:    "boxlite>=0.5.10",
+22:    "anyio>=4.0.0",
+23:    "httpx>=0.27.0,<1.0",
+26:[project.optional-dependencies]
+34:boxlite-mcp = "server:run"

@@ -1,0 +1,57 @@
+2026-11-27 17:40:35,929 - boxlite-mcp - INFO - Starting BoxLite MCP Server
+2026-11-27 17:40:35,932 - boxlite-mcp - INFO - MCP server running on stdio
+2026-11-27 17:40:35,936 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,941 - boxlite-mcp - INFO - Tool 'sandbox' action: start with args: {'action': 'start', 'image': 'alpine'}
+2026-11-27 17:40:35,941 - boxlite-mcp - INFO - Creating SimpleBox with image 'alpine'...
+[stub-boxlite] box box-761a44cd13e9 created image='alpine' mounts=[]
+2026-11-27 17:40:35,942 - boxlite-mcp - INFO - SimpleBox box-761a44cd13e9 created (new=True)
+2026-11-27 17:40:35,943 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2026-11-27 17:40:35,945 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,950 - boxlite-mcp - INFO - Tool 'sandbox' action: copy_in with args: {'action': 'copy_in', 'sandbox_id': 'box-761a44cd13e9', 'host_path': '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/id_rsa', 'container_dest': '/tmp/x'}
+2026-11-27 17:40:35,950 - boxlite-mcp - ERROR - Tool execution error: path outside staging root: '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/id_rsa' -> '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/id_rsa'
+Traceback (most recent call last):
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1088, in call_tool
+    return await handle_sandbox_tool(sandbox_handler, action, arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1195, in handle_sandbox_tool
+    await handler.copy_in(**arguments)
+  File "/tmp/opencode/negative_run_20261127T224035Z/pocs/negative_control_server.py", line 37, in copy_in
+    return await _orig_copy_in(self, sandbox_id, safe(host_path), container_dest, **kwargs)
+                                                 ~~~~^^^^^^^^^^^
+  File "/tmp/opencode/negative_run_20261127T224035Z/pocs/negative_control_server.py", line 27, in safe
+    raise PermissionError(f"path outside staging root: {path!r} -> {resolved!r}")
+PermissionError: path outside staging root: '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/id_rsa' -> '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/id_rsa'
+2026-11-27 17:40:35,952 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,958 - boxlite-mcp - INFO - Tool 'sandbox' action: copy_out with args: {'action': 'copy_out', 'sandbox_id': 'box-761a44cd13e9', 'container_src': '/tmp/x', 'host_dest': '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/authorized_keys'}
+2026-11-27 17:40:35,958 - boxlite-mcp - ERROR - Tool execution error: path outside staging root: '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/authorized_keys' -> '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/authorized_keys'
+Traceback (most recent call last):
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1088, in call_tool
+    return await handle_sandbox_tool(sandbox_handler, action, arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1198, in handle_sandbox_tool
+    await handler.copy_out(**arguments)
+  File "/tmp/opencode/negative_run_20261127T224035Z/pocs/negative_control_server.py", line 41, in copy_out
+    return await _orig_copy_out(self, sandbox_id, container_src, safe(host_dest), **kwargs)
+                                                                 ~~~~^^^^^^^^^^^
+  File "/tmp/opencode/negative_run_20261127T224035Z/pocs/negative_control_server.py", line 27, in safe
+    raise PermissionError(f"path outside staging root: {path!r} -> {resolved!r}")
+PermissionError: path outside staging root: '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/authorized_keys' -> '/tmp/opencode/negative_run_20261127T224035Z/evidence/fakehome/.ssh/authorized_keys'
+2026-11-27 17:40:35,959 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,964 - boxlite-mcp - INFO - Tool 'sandbox' action: start with args: {'action': 'start', 'image': 'alpine', 'volumes': [['/', '/host', False]]}
+2026-11-27 17:40:35,965 - boxlite-mcp - ERROR - Tool execution error: volumes denied by policy
+Traceback (most recent call last):
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1088, in call_tool
+    return await handle_sandbox_tool(sandbox_handler, action, arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/lab/boxlite-mcp/server.py", line 1182, in handle_sandbox_tool
+    result = await handler.start(**arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opencode/negative_run_20261127T224035Z/pocs/negative_control_server.py", line 46, in start
+    raise PermissionError("volumes denied by policy")
+PermissionError: volumes denied by policy
+2026-11-27 17:40:35,966 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,971 - boxlite-mcp - INFO - Tool 'sandbox' action: copy_in with args: {'action': 'copy_in', 'sandbox_id': 'box-761a44cd13e9', 'host_path': '/tmp/opencode/negative_run_20261127T224035Z/evidence/staging/benign.txt', 'container_dest': '/tmp/benign.txt'}
+[stub-boxlite] copy_in host='/tmp/opencode/negative_run_20261127T224035Z/evidence/staging/benign.txt' -> guest='/tmp/benign.txt' (host-side read)
+2026-11-27 17:40:35,972 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-11-27 17:40:35,978 - boxlite-mcp - INFO - Tool 'sandbox' action: exec with args: {'action': 'exec', 'sandbox_id': 'box-761a44cd13e9', 'command': 'cat /tmp/benign.txt'}
+2026-11-27 17:40:35,983 - boxlite-mcp - INFO - Shutting down SimpleBox box-761a44cd13e9...
