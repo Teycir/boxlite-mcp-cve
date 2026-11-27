@@ -78,12 +78,16 @@ for the exact test environment (Python 3.14.8, `mcp==1.30.0`).
 | 2026-11-27 22:41 | Rev 3: §5.5 proof hardening; evidence inventory |
 | 2026-11-27 22:44 | Rev 4 (FINAL): reproduction/clarity pass |
 | 2026-11-28 | Evidence repo published (this repository) |
-| — | Vendor notice: pending |
+| 2026-11-27 23:39 | Vendor notice emailed to `support@boxlite.ai` (Message-ID in `cna/contact-log.md`; sent copy `cna/vendor-notice-20261127T233946Z.eml`) |
+| — | Vendor response: pending (deadline 2027-02-26) |
 | — | CNA submission (VulDB / VulnCheck / MITRE): pending |
 | — | CVE assignment: pending |
 
 ## Disclosure
 
-Pending. Prior-art and CVE-uniqueness verification completed 2026-11-27
-(`evidence/prior_art_verification.txt`); vendor notice and CNA submission to
-follow.
+Vendor notified `2026-11-27T23:39:46Z` at `support@boxlite.ai` with the full
+evidence pack attached (sent copy: `cna/vendor-notice-20261127T233946Z.eml`,
+Message-ID in `cna/contact-log.md`). Prior-art and CVE-uniqueness verification
+completed 2026-11-27 (`evidence/prior_art_verification.txt`). 90-day window
+ends 2027-02-26; CNA submission (VulDB / VulnCheck / MITRE) follows if no
+vendor response.
