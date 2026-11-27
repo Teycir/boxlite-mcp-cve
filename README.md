@@ -37,30 +37,47 @@ harness) reproduced the same results.
 
 ## Reproduce
 
+Full from-scratch instructions (clone target at pinned commit, build venvs, run
+both PoCs, expected output): **[REPRODUCE.md](REPRODUCE.md)**.
+
+Quick version:
+
 ```bash
-cd pocs
-python3 poc_boxlite_mcp.py            # full check suite -> poc_results.json
-./verify_hardened.sh                  # hardened-environment verification
+./pocs/verify_hardened.sh   # one-command hardened verification (needs env setup first)
 ```
 
-See report §2.3 for the one-command reproduction and §2.2 for the exact test
-environment (Python 3.14.8, `mcp==1.30.0`, stub BoxLite transport — the server
-itself is unmodified).
+The PoC drives the unmodified upstream `server.py` over real MCP stdio; a local
+`boxlite` stand-in (`pocs/stub`) replaces only the VM transport. See report §2.2
+for the exact test environment (Python 3.14.8, `mcp==1.30.0`).
 
 ## Evidence
 
 | Path | Contents |
 |---|---|
 | `report_20261127_222056.md` | Full assessment report (rev 4, FINAL) |
+| `REPRODUCE.md` | From-scratch reproduction guide |
 | `evidence/poc_results.json` | PoC check results (`RT-01`…`EXFIL-2` check IDs — see report §3.2 map) |
 | `evidence/hardened/` | Hardened re-run: syscall log, negative control, exfiltrated artifacts |
 | `evidence/loot/`, `evidence/exfil_received/` | Exfiltrated test secrets (fake `HOME`, dummy keys) |
-| `evidence/upstream_src/` | Audited upstream `server.py` sources (v0.5.10, v0.15.0) |
+| `evidence/upstream_src/` | Pinned `boxlite` SDK sources (v0.5.10, v0.15.0) proving host-path handling; audited `server.py` is at the pinned commit in §Metadata |
 | `evidence/prior_art_verification.txt`, `static_analysis.txt` | Uniqueness / static-analysis notes |
 | `SHA256SUMS`, `SHA256SUMS.asc`, `report.sha256` | Integrity manifests |
 | `cve-submission/` | CVE submission pack (in progress) |
 | `cna/` | CNA outreach notes |
 | `assignedCVE/` | Assigned CVE record (when issued) |
+
+## Timeline
+
+| Date (UTC) | Event |
+|---|---|
+| 2026-11-27 | Assessment executed; report rev 1 (RT-01…RT-05 verified live) |
+| 2026-11-27 22:32 | Rev 2: §5.4 prior-art / CVE-uniqueness verification added |
+| 2026-11-27 22:41 | Rev 3: §5.5 proof hardening; evidence inventory |
+| 2026-11-27 22:44 | Rev 4 (FINAL): reproduction/clarity pass |
+| 2026-11-28 | Evidence repo published (this repository) |
+| — | Vendor notice: pending |
+| — | CNA submission (VulDB / VulnCheck / MITRE): pending |
+| — | CVE assignment: pending |
 
 ## Disclosure
 
