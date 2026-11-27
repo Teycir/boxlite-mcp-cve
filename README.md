@@ -15,7 +15,7 @@ into the guest — defeating the product's core isolation claim.
 | Source | `github.com/boxlite-ai/boxlite-mcp` |
 | Audited | commit `9256a296e14bb7e4700454bec3fabba11670e203` (2026-02-09); `server.py` sha256 `9fe9af56…a899` |
 | Affected | `server.py` byte-identical in 0.2.5 and 0.3.0 (latest at audit time) |
-| Severity | Critical — RT-01/RT-02 CVSS 3.1 **9.6**; RT-03 **8.1**; RT-04 **5.5**; RT-05 **3.7** |
+| Severity | Critical — RT-01/RT-02 CVSS 3.1 **9.6**; RT-03 **8.3**; RT-04 **5.5**; RT-05 **3.7** |
 | CWE | CWE-22, CWE-668, CWE-73, CWE-639, CWE-862, CWE-532, CWE-312, CWE-1104 |
 | CVE | pending — uniqueness verified (§5.4 of report), submission not yet filed |
 | Reported by | Teycir ([github.com/Teycir](https://github.com/Teycir)) |
@@ -27,7 +27,7 @@ into the guest — defeating the product's core isolation claim.
 |----|----------|-------|
 | RT-01 | Critical 9.6 | Arbitrary host file read/write via `sandbox` `copy_in`/`copy_out` (`host_path`, `host_dest` unchecked) |
 | RT-02 | Critical 9.6 | Arbitrary host path mount into guest via `sandbox start` `volumes` |
-| RT-03 | High 8.1 | Cross-tenant box enumeration and destruction via `box` tool (no ownership check) |
+| RT-03 | High 8.3 | Cross-tenant box enumeration and destruction via `box` tool (no ownership check) |
 | RT-04 | Medium 5.5 | Model-supplied secrets and code logged verbatim to stderr |
 | RT-05 | Low 3.7 | Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x |
 

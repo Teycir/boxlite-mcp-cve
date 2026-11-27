@@ -27,6 +27,11 @@ Repo-only additions not covered by the manifest: `README.md`, `REPRODUCE.md`,
 `INTEGRITY.md`, `LICENSE`, `cve-submission/`, `cna/`, `assignedCVE/`, and the
 `verify_hardened.sh` rebuild-into-run-dir change.
 
+Post-publication errata (2026-11-28, report rev 4.1): RT-03 CVSS corrected
+from `C:H/I:H/A:H`/8.1 (vector–score mismatch; that vector computes to 8.8) to
+`C:L/I:H/A:H`/8.3, matching the described impact. Recorded in the report's
+revision history; severity unchanged (High).
+
 ## What the hardened run proves — and its limits
 
 Independent-of-stub evidence chain:
