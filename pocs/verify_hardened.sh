@@ -20,9 +20,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-if [[ ! -f "$ENG/pocs/syscall_log.so" ]]; then
-  gcc -O2 -shared -fPIC -o "$ENG/pocs/syscall_log.so" "$ENG/pocs/syscall_log.c" -ldl
-fi
+# Always rebuild into the run dir: never trust a committed/prebuilt .so —
+# the tracer must match syscall_log.c, and the repo tree stays untouched.
+gcc -O2 -shared -fPIC -o "$RUN/syscall_log.so" "$ENG/pocs/syscall_log.c" -ldl
 
 "$VENV" "$ENG/pocs/exfil_listener.py" \
   --outdir "$RUN/evidence/exfil_received" --port "$PORT" \
@@ -31,7 +31,7 @@ LPID=$!
 sleep 1
 
 ENG_DIR="$RUN" BOXLITE_REPO="$REPO" \
-LD_PRELOAD="$ENG/pocs/syscall_log.so" \
+LD_PRELOAD="$RUN/syscall_log.so" \
 SYSCALL_LOG="$RUN/evidence/syscall_full.log" \
 SYSCALL_FILTER="fakehome,authorized_keys,loot,stolen,poc_authorized,passwd" \
 "$VENV" "$ENG/pocs/poc_boxlite_mcp.py" >"$RUN/evidence/poc_stdout.log" 2>&1

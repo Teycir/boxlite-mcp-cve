@@ -32,8 +32,10 @@ into the guest — defeating the product's core isolation claim.
 | RT-05 | Low 3.7 | Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x |
 
 Host secrets were exfiltrated to a loopback HTTP listener and hashes matched
-byte-for-byte; a hardened re-run (seccomp/namespace confinement of the PoC
-harness) reproduced the same results.
+byte-for-byte; a hardened re-run reproduced the same results under
+`LD_PRELOAD` syscall tracing of the server process, a real-SDK conformance
+test, and a patched-server negative control (see `INTEGRITY.md` for manifest
+verification and known limitations).
 
 ## Reproduce
 
@@ -56,6 +58,7 @@ for the exact test environment (Python 3.14.8, `mcp==1.30.0`).
 |---|---|
 | `report_20261127_222056.md` | Full assessment report (rev 4, FINAL) |
 | `REPRODUCE.md` | From-scratch reproduction guide |
+| `INTEGRITY.md` | Manifest verification, disclosed discrepancies, proof limits |
 | `evidence/poc_results.json` | PoC check results (`RT-01`…`EXFIL-2` check IDs — see report §3.2 map) |
 | `evidence/hardened/` | Hardened re-run: syscall log, negative control, exfiltrated artifacts |
 | `evidence/loot/`, `evidence/exfil_received/` | Exfiltrated test secrets (fake `HOME`, dummy keys) |

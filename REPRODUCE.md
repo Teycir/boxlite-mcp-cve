@@ -75,10 +75,20 @@ and a negative control confirms the harness itself doesn't produce false
 positives. Artifacts land in a fresh `/tmp/opencode/verify_hardened.*` dir
 (printed as `RUN_DIR=`); archived evidence in this repo is never touched.
 
-Env overrides: `ENG` (engagement dir), `BOXLITE_REPO` (target checkout),
+Env overrides: `ENG_DIR` (engagement dir), `BOXLITE_REPO` (target checkout),
 `VENV`/`REALVENV` (python interpreters), `PORT` (listener port, default 8899).
 
-## 6. What "pass" proves
+## 6. Verify evidence integrity
+
+```bash
+sha256sum -c SHA256SUMS
+gpg --import evidence/rt-lab-pubkey.asc && gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+See `INTEGRITY.md` — including a disclosed manifest discrepancy (rev-4 report
+finalized ~2 min after signing) and the honest limits of the syscall tracing.
+
+## 7. What "pass" proves
 
 - `copy_in`/`copy_out`/`start volumes` accept arbitrary host paths → host file
   read, host file write (incl. `~/.ssh/authorized_keys`), host root mounted
