@@ -72,10 +72,9 @@ Suggested fixes
 - Redact env/command/code arguments from logs.
 - Pin mcp<2 and boxlite to a tested range; add a lockfile.
 
-I plan to request a CVE via the CNA process. If I do not hear back within
-90 days of this notice (by 2027-02-26), I will proceed with disclosure.
-I am happy to answer questions, review a patch, or delay publication until
-a fix ships.
+I plan to request a CVE via the CNA process. I will give you a reasonable
+window to respond and am happy to answer questions, review a patch, or
+delay publication until a fix ships — just let me know your timeline.
 
 Regards,
 Teycir
@@ -86,5 +85,6 @@ https://github.com/Teycir
 
 - Record: channel used, timestamp (UTC), advisory URL or Message-ID.
 - Update `cna/contact-log.md` and the README Timeline row "Vendor notice".
-- If no response in 90 days → proceed to CNA submission (VulDB / VulnCheck /
-  MITRE via web form), then publish this repo.
+- No fixed deadline is stated to the vendor (per disclosure policy). If the
+  vendor is unresponsive after a reasonable window, proceed to CNA submission
+  (VulDB / VulnCheck / MITRE via web form), then publish this repo.
