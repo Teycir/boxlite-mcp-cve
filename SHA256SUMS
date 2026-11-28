@@ -1,3 +1,4 @@
+862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793  ./.gitignore
 778ab5530780b99040b8bf4d1bf2c855a9d6975cbb3fd1639f60cedc672d3e7b  ./INTEGRITY.md
 d95ff7e3d4d1284891aff6c7d2377b2ec8fa057ad23ec3a2231993f9b6d8d618  ./LICENSE
 4768b3327f5db380a67f41397ab2aff9b23cea3879787a9a4518d5a345d6c86e  ./README.md
@@ -68,8 +69,6 @@ c1e001f7c7d7a565a8105ad543a95a4f906c108b0e0bc714a87819228bcc1946  ./pocs/negativ
 6d3b804716f900e7d7e0d7df5df06c92c4500baa0cb94dcd505fb130804e187a  ./pocs/negative_control_server.py
 c3c5529aa94dacdabb479eb6006727674ac6a9e0ac1eb3f567a00991b235387e  ./pocs/poc_boxlite_mcp.py
 47996e7559debf6c5fc56dbdd7f1ad1610b20e0a5cc9fdcf637e56d4915d302f  ./pocs/stub/boxlite/__init__.py
-970eb723e08adf9241892e5ddc419beacef7a0475415803111fa4c1dd99e36a0  ./pocs/stub/boxlite/__pycache__/__init__.cpython-314.pyc
-e0fe120ac21f2b1765a3a7d43a3f47e6ff624fcf375216bac74d0140da2929c7  ./pocs/stub/boxlite/__pycache__/boxlite.cpython-314.pyc
 86c5f7c32162450296c747809bc566b922c468ebb152390753a1e39fed782739  ./pocs/stub/boxlite/boxlite.py
 d719018ed2eea75ca35ac8fa93dfcd53a5d3da1ae01a7bf43d642ed98c655795  ./pocs/syscall_log.c
 6789d9cfdf2d4afedaf83ae5df0676a3be4fbe7b10472d5d8984ca48727fc54f  ./pocs/syscall_log.so
