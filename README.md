@@ -17,7 +17,7 @@ into the guest — defeating the product's core isolation claim.
 | Affected | `server.py` byte-identical in 0.2.5 and 0.3.0 (latest at audit time) |
 | Severity | Critical — RT-01/RT-02 CVSS 3.1 **9.6**; RT-03 **8.3**; RT-04 **5.5**; RT-05 **3.7** |
 | CWE | CWE-22, CWE-668, CWE-73, CWE-639, CWE-862, CWE-532, CWE-312, CWE-1104 |
-| CVE | pending — uniqueness verified (§5.4 of report), submission not yet filed |
+| CVE | pending — uniqueness verified (§5.4 of report); scope: CVE request covers RT-01/RT-02 (RT-03 optional); RT-04/RT-05 filed as upstream bugs, not CVEs |
 | Reported by | Teycir ([github.com/Teycir](https://github.com/Teycir)) |
 | Status | All 5 findings verified live over the real MCP stdio protocol; awaiting vendor response / CNA submission |
 
@@ -28,8 +28,8 @@ into the guest — defeating the product's core isolation claim.
 | RT-01 | Critical 9.6 | Arbitrary host file read/write via `sandbox` `copy_in`/`copy_out` (`host_path`, `host_dest` unchecked) |
 | RT-02 | Critical 9.6 | Arbitrary host path mount into guest via `sandbox start` `volumes` |
 | RT-03 | High 8.3 | Cross-tenant box enumeration and destruction via `box` tool (no ownership check) |
-| RT-04 | Medium 5.5 | Model-supplied secrets and code logged verbatim to stderr |
-| RT-05 | Low 3.7 | Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x |
+| RT-04 | Medium 5.5 | Model-supplied secrets and code logged verbatim to stderr — upstream bug report, not a CVE request |
+| RT-05 | Low 3.7 | Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x — upstream bug report, not a CVE request |
 
 Host secrets were exfiltrated to a loopback HTTP listener and hashes matched
 byte-for-byte; a hardened re-run reproduced the same results under
@@ -62,9 +62,11 @@ for the exact test environment (Python 3.14.8, `mcp==1.30.0`).
 | `evidence/poc_results.json` | PoC check results (`RT-01`…`EXFIL-2` check IDs — see report §3.2 map) |
 | `evidence/hardened/` | Hardened re-run: syscall log, negative control, exfiltrated artifacts |
 | `evidence/loot/`, `evidence/exfil_received/` | Exfiltrated test secrets (fake `HOME`, dummy keys) |
-| `evidence/upstream_src/` | Pinned `boxlite` SDK sources (v0.5.10, v0.15.0) proving host-path handling; audited `server.py` is at the pinned commit in §Metadata |
+| `evidence/upstream_src/` | Pinned `boxlite` SDK sources (v0.5.10, v0.15.0) proving host-path handling, plus the audited `boxlite-mcp` `server.py` + `pyproject.toml` @ `9256a29` (`boxlite-mcp-server-9256a29/`) |
 | `evidence/prior_art_verification.txt`, `static_analysis.txt` | Uniqueness / static-analysis notes |
-| `SHA256SUMS`, `SHA256SUMS.asc`, `report.sha256` | Integrity manifests |
+| `SHA256SUMS` | Unsigned manifest covering the full final package (see `INTEGRITY.md`) |
+| `SHA256SUMS.v1-signed`, `SHA256SUMS.asc` | Original signed engagement-snapshot manifest (signature still verifies; two post-signing edits disclosed in `INTEGRITY.md`) |
+| `report.sha256` | Report hash |
 | `cve-submission/` | CVE submission pack (in progress) |
 | `cna/` | CNA outreach notes |
 | `assignedCVE/` | Assigned CVE record (when issued) |

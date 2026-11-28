@@ -21,6 +21,7 @@ cd ~/lab/boxlite-mcp
 git checkout 9256a296e14bb7e4700454bec3fabba11670e203
 sha256sum server.py
 # expect: 9fe9af5667082eac72dea70545d261401c6168ed26529fa2739ee2644750a899
+# (vendored copy for inspection only: evidence/upstream_src/boxlite-mcp-server-9256a29/server.py)
 ```
 
 ## 3. Python environments
@@ -82,11 +83,13 @@ Env overrides: `ENG_DIR` (engagement dir), `BOXLITE_REPO` (target checkout),
 
 ```bash
 sha256sum -c SHA256SUMS
-gpg --import evidence/rt-lab-pubkey.asc && gpg --verify SHA256SUMS.asc SHA256SUMS
+gpg --import evidence/rt-lab-pubkey.asc && gpg --verify SHA256SUMS.asc SHA256SUMS.v1-signed
 ```
 
-See `INTEGRITY.md` — including a disclosed manifest discrepancy (rev-4 report
-finalized ~2 min after signing) and the honest limits of the syscall tracing.
+See `INTEGRITY.md` — two manifests are provided: the unsigned `SHA256SUMS`
+covering the final package, and the preserved signed `SHA256SUMS.v1-signed`
+engagement snapshot (signature verifies; two disclosed post-signing edits),
+plus the honest limits of the syscall tracing.
 
 ## 7. What "pass" proves
 

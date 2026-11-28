@@ -90,3 +90,16 @@ model-controlled `host_path` / `host_dest` / `host_path` (volumes) to host
 filesystem operations without canonicalisation, allow-listing, or staging-root
 confinement. The local stand-in used by the PoC reproduces these semantics; the
 authoritative behaviour is in the pinned upstream files above.
+
+## Audited `boxlite-mcp` server (added 2026-11-28)
+
+`boxlite-mcp-server-9256a29/` vendors the exact audited target files so the
+package is self-contained (no clone needed to inspect the vulnerable code):
+
+| File | sha256 |
+|---|---|
+| `server.py` | `9fe9af5667082eac72dea70545d261401c6168ed26529fa2739ee2644750a899` |
+| `pyproject.toml` | `7cd3d093dffd10a3a422eb8d3b432cdfb000e33c48829043e1c7646de12e5f0c` |
+| `COMMIT.txt` | commit `9256a296e14bb7e4700454bec3fabba11670e203` (2026-02-09), repo `github.com/boxlite-ai/boxlite-mcp` |
+
+`server.py` is byte-identical in PyPI 0.2.5 and 0.3.0 (latest at audit time).

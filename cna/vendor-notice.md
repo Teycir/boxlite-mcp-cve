@@ -72,7 +72,10 @@ Suggested fixes
 - Redact env/command/code arguments from logs.
 - Pin mcp<2 and boxlite to a tested range; add a lockfile.
 
-I plan to request a CVE via the CNA process. I will give you a reasonable
+I plan to request a CVE via the CNA process for RT-01 and RT-02 (RT-03 as an
+additional or separate CVE at the CNA's discretion, since it additionally
+requires multiple agents sharing one runtime). RT-04 and RT-05 I will file
+as ordinary bug reports, not CVE requests. I will give you a reasonable
 window to respond and am happy to answer questions, review a patch, or
 delay publication until a fix ships — just let me know your timeline.
 

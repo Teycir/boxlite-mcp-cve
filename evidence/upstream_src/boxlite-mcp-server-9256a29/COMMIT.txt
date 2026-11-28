@@ -1,0 +1,4 @@
+commit: 9256a296e14bb7e4700454bec3fabba11670e203
+author date: 2026-02-09T16:18:33+08:00
+subject: docs: add local MCP server connection instructions for development
+https://github.com/boxlite-ai/boxlite-mcp
