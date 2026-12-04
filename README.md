@@ -19,7 +19,7 @@ into the guest — defeating the product's core isolation claim.
 | CWE | CWE-22, CWE-668, CWE-73, CWE-639, CWE-862, CWE-532, CWE-312, CWE-1104 |
 | CVE | pending — uniqueness verified (§5.4 of report); scope: CVE request covers RT-01/RT-02 (RT-03 optional); RT-04/RT-05 filed as upstream bugs, not CVEs |
 | Reported by | Teycir ([github.com/Teycir](https://github.com/Teycir)) |
-| Status | All 5 findings verified live over the real MCP stdio protocol; awaiting vendor response / CNA submission |
+| Status | All 5 findings verified live over the real MCP stdio protocol; VulnCheck submitted 2026-12-04 (report `02c349d8-24dc-4b1c-b5ed-ea375ac9473d`, RT-01+RT-02 merged); vendor response pending |
 
 ## Findings
 
@@ -81,8 +81,9 @@ for the exact test environment (Python 3.14.8, `mcp==1.30.0`).
 | 2026-11-27 22:44 | Rev 4 (FINAL): reproduction/clarity pass |
 | 2026-11-28 | Evidence repo published (this repository) |
 | 2026-11-27 23:39 | Vendor notice emailed to `support@boxlite.ai` (Message-ID in `cna/contact-log.md`; sent copy `cna/vendor-notice-20261127T233946Z.eml`) |
-| — | Vendor response: pending (no fixed deadline) |
-| — | CNA submission (VulDB / VulnCheck / MITRE): pending |
+| 2026-12-03 14:39 | Fix re-check: upstream `main` HEAD == audited `9256a29`; `server.py` byte-identical; feature branch touches only `README.md`/`pyproject.toml`; no fix |
+| — | Vendor response: pending (no fixed deadline; upstream re-check 2026-12-03: unchanged) |
+| 2026-12-04 | **VulnCheck submission received** — tracker `02c349d8-24dc-4b1c-b5ed-ea375ac9473d`, covering RT-01 + RT-02 (merged: no host-path confinement — copy_in/copy_out arbitrary file R/W + volumes arbitrary host mount) |
 | — | CVE assignment: pending |
 
 ## Disclosure
@@ -91,5 +92,6 @@ Vendor notified `2026-11-27T23:39:46Z` at `support@boxlite.ai` with the full
 evidence pack attached (sent copy: `cna/vendor-notice-20261127T233946Z.eml`,
 Message-ID in `cna/contact-log.md`). Prior-art and CVE-uniqueness verification
 completed 2026-11-27 (`evidence/prior_art_verification.txt`). No fixed
-disclosure deadline is stated to the vendor; CNA submission (VulDB /
-VulnCheck / MITRE) follows if the vendor remains unresponsive.
+disclosure deadline is stated to the vendor. VulnCheck CNA submission filed
+2026-12-04 (report `02c349d8-24dc-4b1c-b5ed-ea375ac9473d`) covering the
+RT-01/RT-02 sandbox-escape pair; MITRE remains a fallback if VulnCheck stalls.
