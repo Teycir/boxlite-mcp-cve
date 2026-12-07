@@ -1,0 +1,118 @@
+{
+  "schema": "cve-repo-advisory/1",
+  "repo": "Teycir/boxlite-mcp-cve",
+  "as_of": "2026-12-07",
+  "source_of_truth": "This repository's own files. Null means not recorded here; never infer or invent values.",
+  "title": "boxlite-mcp: MCP sandbox escape (host file read/write, host path mount, cross-tenant box control)",
+  "product": {
+    "name": "boxlite-ai/boxlite-mcp (PyPI `boxlite-mcp`)",
+    "upstream": "https://github.com/boxlite-ai/boxlite-mcp"
+  },
+  "summary": "The MCP server does not confine host-side path arguments: three tool actions forward model-controlled host paths to host-side SDK operations, allowing reads of SSH keys and cloud credentials, writes to `~/.ssh/authorized_keys`, and mounting `/` read-write into the guest.",
+  "affected": "server.py byte-identical in 0.2.5 and 0.3.0 (latest at audit time); audited commit 9256a296e14bb7e4700454bec3fabba11670e203 (2026-02-09)",
+  "fix_status": "Not recorded in README",
+  "cwe": [
+    "CWE-22",
+    "CWE-73",
+    "CWE-312",
+    "CWE-532",
+    "CWE-639",
+    "CWE-668",
+    "CWE-862",
+    "CWE-1104"
+  ],
+  "findings": [
+    {
+      "id": "RT-01",
+      "title": "Arbitrary host file read/write via `sandbox` copy_in/copy_out (host_path, host_dest unchecked)",
+      "severity": "Critical",
+      "cvss_version": "3.1",
+      "cvss_score": 9.6,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Verified live over MCP stdio; in the CVE request",
+      "note": null
+    },
+    {
+      "id": "RT-02",
+      "title": "Arbitrary host path mount into guest via `sandbox start` volumes",
+      "severity": "Critical",
+      "cvss_version": "3.1",
+      "cvss_score": 9.6,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Verified live over MCP stdio; in the CVE request",
+      "note": null
+    },
+    {
+      "id": "RT-03",
+      "title": "Cross-tenant box enumeration and destruction via `box` tool (no ownership check)",
+      "severity": "High",
+      "cvss_version": "3.1",
+      "cvss_score": 8.3,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Verified live; CVE optional",
+      "note": null
+    },
+    {
+      "id": "RT-04",
+      "title": "Model-supplied secrets and code logged verbatim to stderr",
+      "severity": "Medium",
+      "cvss_version": "3.1",
+      "cvss_score": 5.5,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Upstream bug report, not a CVE request",
+      "note": null
+    },
+    {
+      "id": "RT-05",
+      "title": "Unbounded `mcp>=1.0.0` dependency breaks server on mcp 2.x",
+      "severity": "Low",
+      "cvss_version": "3.1",
+      "cvss_score": 3.7,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Upstream bug report, not a CVE request",
+      "note": null
+    }
+  ],
+  "cve": {
+    "ids": [],
+    "status": "Pending; request covers RT-01/RT-02 (RT-03 optional). No ID recorded (README)"
+  },
+  "related_cves": [],
+  "disclosure": "VulnCheck submitted 2026-12-04 (report 02c349d8-24dc-4b1c-b5ed-ea375ac9473d, RT-01+RT-02 merged); vendor response pending; vendor notice in cna/",
+  "status": "CVE pending; submitted to VulnCheck 2026-12-04; vendor response pending.",
+  "notes": [
+    "Checksums are PGP-signed (SHA256SUMS, SHA256SUMS.asc, SHA256SUMS.v1-signed); do not modify hashed files."
+  ],
+  "files": {
+    "readme": "README.md",
+    "reports": [
+      "report_20261127_222056.md"
+    ],
+    "status_records": [],
+    "poc": [
+      "pocs/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "cna/"
+    ],
+    "disclosure": [],
+    "assigned_cve_records": [],
+    "checksums": [
+      "SHA256SUMS",
+      "report.sha256"
+    ]
+  }
+}
